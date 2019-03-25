@@ -25,8 +25,8 @@ Observable Class 는 상화에 맞게 세분화 되어있다.
 - Observable 에서 데이터가 발행되는 속도가 구독자가 처리하는 속도보다 현저히 빠른경우 발생하는 배압 (back pressure)이슈ㅜ에 대응하는 기능을 추가로 제공
 
 **RxJava의 Observable의 3가지 알림**
-onNext() : 데이터 발행을 알림, 구독자가 데이터 변화를 통지 받는다고 생각하면됨.
-onComplete() : 모든 데이터의 발행완료. 단 한번발생 하고 이 메소드가 호출되면 dispose()를 호출하여 구독관계를 끊게됨.
-onError() : 에러발생, onNext()나 onComplete()발생 없음. 실행종료.
+1. onNext() : 데이터 발행을 알림, 구독자가 데이터 변화를 통지 받는다고 생각하면됨.
+2. onComplete() : 모든 데이터의 발행완료. 단 한번발생 하고 이 메소드가 호출되면 dispose()를 호출하여 구독관계를 끊게됨.
+3. onError() : 에러발생, onNext()나 onComplete()발생 없음. 실행종료.
 
 
