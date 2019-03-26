@@ -19,10 +19,9 @@ Observable의 의미 : 현재 관찰되지 않았으나, 이론을 통하여 앞
 Observable은 데이터 흐름에 맞게 알림을 보내 구독자가 데이터를 처리 할수있도록한다.
 Observable Class 는 상화에 맞게 세분화 되어있다.
 
+* Observable Class 
 * Maybe Class
--reduce()함수나  firstElement()함수와 같이 데이터가 발생될수 있거나, 혹은 발생되지않고 완료되는경우.
-* Flowable Class
-- Observable 에서 데이터가 발행되는 속도가 구독자가 처리하는 속도보다 현저히 빠른경우 발생하는 배압 (back pressure)이슈ㅜ에 대응하는 기능을 추가로 제공
+* Flowable Class : 데이터가 발행되는 속도가 구독자가 처리하는 속도보다 현저히 빠른경우 발생하는 배압 (back pressure)이슈에 대응하는 기능을 추가로 제공
 
 **RxJava의 Observable의 3가지 알림**
 1. onNext() : 데이터 발행을 알림, 구독자가 데이터 변화를 통지 받는다고 생각하면됨.
@@ -48,4 +47,6 @@ Observable Class 는 상화에 맞게 세분화 되어있다.
 - 생성하자마자 아이템들을 흘러보내므로 중간에 subscribe하게되면 중간아이템들부터 받게된다.
 - eg) 마우스이벤트, 키보드 이벤트, 센서 주식등...
 
-1. Cold Observable
+2. Cold Observable
+- 구독자가 구독하면 준비된 데이터를 처음부터 발행
+- eg) API 요청, 디비, 파일읽기등등..
