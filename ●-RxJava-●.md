@@ -29,4 +29,16 @@ Observable Class 는 상화에 맞게 세분화 되어있다.
 2. onComplete() : 모든 데이터의 발행완료. 단 한번발생 하고 이 메소드가 호출되면 dispose()를 호출하여 구독관계를 끊게됨.
 3. onError() : 에러발생, onNext()나 onComplete()발생 없음. 실행종료.
 
+*SingClass 
+- 오직 한개의 데이터만 발행하도록 한정. 진짜 말그대로 하나, 2개이상 발행되면 Error를 뿜는다.
+- 데이터 하나가 발행과 동시에 종료됨.
+- 라이프사이클은 onSuccess(), onError()로 구성됨 
+- Observable의 특수형태이므로, Observable에서 변환 할 수 있다.
 
+
+* Maybe Class
+- Single class에 onComplete이벤트가 추가된 형태.
+- Single class는 1개 완료, Maybe class는 0혹은 1개 완료.
+- 최대 데이터 하나를 가질수있지만, 데이터 발행없이 바로 데이터 발생을 완료 할수있음.
+
+# Hot Observable & Cold Observable
