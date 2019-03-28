@@ -29,6 +29,7 @@ Observable Class 는 상화에 맞게 세분화 되어있다.
 3. onError() : 에러발생, onNext()나 onComplete()발생 없음. 실행종료.
 
 **SingClass**
+> Single은 Obvservable의 한 형태이지만, Observable처럼 존재하지 않는 곳에서부터 무한대까지의 임이의 연속된 값들을 배출하는 것과는 달리, 항상 한 가지 값 또는 오류 알림 둘 중 하나만 배출한다.
 - 오직 한개의 데이터만 발행하도록 한정. 진짜 말그대로 하나, 2개이상 발행되면 Error를 뿜는다.
 - 데이터 하나가 발행과 동시에 종료됨.
 - 라이프사이클은 onSuccess(), onError()로 구성됨 
@@ -50,3 +51,6 @@ Observable Class 는 상화에 맞게 세분화 되어있다.
 2. Cold Observable
 - 구독자가 구독하면 준비된 데이터를 처음부터 발행
 - eg) API 요청, 디비, 파일읽기등등..
+
+Subject Class 
+> 하나의 주제는 하나의 Observable을 구독하면서, (Observable이 "차가운" Observable인 경우 즉, 옵저버가 구독을 시작하기 전까지 항목들의 배출을 지연시키는 Observable일 경우)Observable이 항목들을 배출시키도록 동작시킨다. 그 결과로 인해 원래는 "차가운" Observable이었던 주제를 "뜨거운" Observable로 만들기도 한다.
