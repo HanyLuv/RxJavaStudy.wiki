@@ -54,3 +54,22 @@ Observable Class 는 상화에 맞게 세분화 되어있다.
 
 Subject Class 
 > 하나의 주제는 하나의 Observable을 구독하면서, (Observable이 "차가운" Observable인 경우 즉, 옵저버가 구독을 시작하기 전까지 항목들의 배출을 지연시키는 Observable일 경우)Observable이 항목들을 배출시키도록 동작시킨다. 그 결과로 인해 원래는 "차가운" Observable이었던 주제를 "뜨거운" Observable로 만들기도 한다.
+
+AsyncSubject Class
+- onComplete()가 호출되면 제일 마지막에 발생한 데이터를 구독자에게 알려준다.
+
+BehaviorSubject Class
+- 값을 처음얻어올때 default값 설정가능
+- 구독자가 구독하면 가장 최근값 혹은 기본값을 넘겨줌
+- 데이터가 발행되면 모든 구독자에게 이벤트를 알려줌 (몇몇 케이스 빼고 마찬가지일거같은데.. 좀더 보자 'ㅅ')
+
+PublishSubject Class
+- subscribe()함수를 호출하면 값을 발행하기 시작함.
+- subscribe()함수 호출 이후로 해당 시간에 발생한 데이터를 구독자에게 알려준다. (봐야하는부분)
+
+ReplaySubject Class
+- 새로운 구독자에게 그전에 발행된 데이터가 있으면 전부 알려준다.
+- 메모리 누수의 위험이 존재함.
+
+ConnectableObservable Class
+-connect() 호출 시점부터 구독자에게 데이터발행
